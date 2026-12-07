@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ledgerly – a simple income and expense tracker.">
+  <title>Ledgerly – Income & Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <svg class="brand__logo" viewBox="0 0 32 32" role="img" aria-label="Ledgerly logo"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 21l5-6 4 3 5-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h1>Ledgerly</h1>
+      </div>
+      <div class="topbar__actions">
+        <button id="exportBtn" class="btn btn--ghost" type="button">Export CSV</button>
+        <button id="themeToggle" class="btn btn--ghost" type="button" aria-label="Switch colour theme">Light mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary" aria-labelledby="summaryTitle">
+      <h2 id="summaryTitle" class="sr-only">Summary</h2>
+      <article class="card stat stat--income"><p class="stat__label">Total income</p><p id="totalIncome" class="stat__value">₹0.00</p></article>
+      <article class="card stat stat--expense"><p class="stat__label">Total expenses</p><p id="totalExpense" class="stat__value">₹0.00</p></article>
+      <article class="card stat stat--balance">
+        <p class="stat__label">Balance</p>
+        <p id="balance" class="stat__value">₹0.00</p>
+        <div class="convert">
+          <label for="currencySelect" class="sr-only">Show balance in</label>
+          <select id="currencySelect" aria-label="Show balance in another currency">
+            <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
+            <option value="AED">AED</option><option value="JPY">JPY</option><option value="AUD">AUD</option>
+          </select>
+          <span id="converted" class="convert__value">Loading rate…</span>
+        </div>
+      </article>
+    </section>
+
+    <div class="layout">
+      <section class="card panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">Add a transaction</h2>
+        <form id="txForm" novalidate>
+          <div class="field">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" maxlength="60" placeholder="e.g. Grocery shopping" aria-describedby="descriptionError">
+            <p class="error" id="descriptionError" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" name="amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" aria-describedby="amountError">
+            <p class="error" id="amountError" role="alert"></p>
+          </div>
+          <fieldset class="field">
+            <legend>Type</legend>
+            <div class="segmented">
+              <input type="radio" id="typeExpense" name="type" value="expense" checked>
+              <label for="typeExpense">Expense</label>
+              <input type="radio" id="typeIncome" name="type" value="income">
+              <label for="typeIncome">Income</label>
+            </div>
+            <p class="error" id="typeError" role="alert"></p>
+          </fieldset>
+          <div class="row">
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" aria-describedby="categoryError">
+                <option value="">Select category</option>
+                <option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option>
+                <option>Health</option><option>Education</option><option>Salary</option><option>Freelance</option><option>Other</option>
+              </select>
+              <p class="error" id="categoryError" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" aria-describedby="dateError">
+              <p class="error" id="dateError" role="alert"></p>
+            </div>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Add transaction</button>
+        </form>
+      </section>
+
+      <div class="stack">
+        <section class="card panel" aria-labelledby="listTitle">
+          <div class="panel__head">
+            <h2 id="listTitle">Transactions</h2>
+            <div class="filters">
+              <label for="filterType" class="sr-only">Filter by type</label>
+              <select id="filterType"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+              <label for="filterCategory" class="sr-only">Filter by category</label>
+              <select id="filterCategory"><option value="all">All categories</option></select>
+            </div>
+          </div>
+          <ul id="txList" class="tx-list"></ul>
+          <div id="emptyState" class="empty" hidden>
+            <svg viewBox="0 0 64 64" role="img" aria-label="Empty wallet illustration"><rect x="8" y="16" width="48" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 26h48M42 38h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <p class="empty__title">No transactions yet</p>
+            <p class="empty__text" id="emptyText">Add your first income or expense using the form to see it here.</p>
+          </div>
+        </section>
+
+        <section class="card panel" aria-labelledby="catTitle">
+          <h2 id="catTitle">Spending by category</h2>
+          <ul id="catList" class="cat-list"></ul>
+          <p id="catEmpty" class="empty__text">Expenses you add will be broken down here.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p>Ledgerly · Built with HTML, CSS and JavaScript. Data is saved in your browser.</p></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
