@@ -4,7 +4,7 @@ A responsive e-commerce front end built with React. It fetches real product data
 
 **Milestone Project 2** · React, Vite, React Router and Context API
 
-🔗 **Live demo:** [ADD YOUR VERCEL / NETLIFY LINK HERE](https://your-live-link-here)
+🔗 **Live demo:** http://localhost:5173/
 
 💻 **Local development:** http://localhost:5173/ (works on your machine after running `npm run dev`)
 
