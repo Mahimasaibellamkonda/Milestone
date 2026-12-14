@@ -168,4 +168,4 @@ The project includes a Postman collection.
 
 - User authentication and authorization
 - Frontend user interface
-- User
+- User.
